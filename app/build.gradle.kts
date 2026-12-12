@@ -9,16 +9,9 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        /* highlight-start application-id */
-        // Used in the callback URL to match back to this app
         applicationId = "com.auth0.samples"
-        /* highlight-end application-id */
-
-        /* highlight-start manifest-placeholders */
-        // Configure the SDK
         manifestPlaceholders["auth0Domain"] = "@string/com_auth0_domain"
         manifestPlaceholders["auth0Scheme"] = "@string/com_auth0_scheme"
-        /* highlight-end manifest-placeholders */
 
         minSdk = 24
         targetSdk = 35
@@ -50,9 +43,8 @@ android {
 }
 
 dependencies {
-    /* highlight-start install-sdk */
-    implementation("com.auth0.android:auth0:3.+")
-    /* highlight-end install-sdk */
+    // Auth0 v3 is required while minSdk remains below 26.
+    implementation("com.auth0.android:auth0:3.21.3")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
